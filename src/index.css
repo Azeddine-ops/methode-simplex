@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  /* Papier d'un rapport technique des années 50 */
+  --color-paper: #f2ede3;
+  --color-paper2: #e6dfd1;
+  --color-card: #fbf8f1;
+  --color-ink: #16130f;
+  --color-rule: #c9c0ae;
+  --color-rouge: #c6362b;
+  --color-bleu: #2c4c7c;
+  --color-olive: #3f6b4a;
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-rouge);
+    color: #f7f3ea;
+  }
+  input,
+  select,
+  button {
+    font-family: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rouge);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Vocabulaire typographique du rapport ---------- */
+.eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Filets ---------- */
+.hairline {
+  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+/* ---------- L'ellipse rouge tracée à la main ---------- */
+@keyframes draw-ellipse {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ellipse-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-ellipse 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.14) rotate(-7deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.98) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+.stamp {
+  animation: stamp 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+/* ---------- Saisies ---------- */
+.field {
+  background: var(--color-card);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 26%, transparent);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding: 0.3rem 0.45rem;
+  width: 4.2rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-rouge);
+  background: #fff;
+}
+.field-sel {
+  background: var(--color-card);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 26%, transparent);
+  padding: 0.3rem 0.35rem;
+  transition: border-color 0.15s ease;
+}
+.field-sel:hover {
+  border-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  border: 1px solid var(--color-ink);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.btn:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.btn-dashed {
+  border-style: dashed;
+}
+.btn-red {
+  background: var(--color-rouge);
+  border-color: var(--color-rouge);
+  color: #fbf8f1;
+}
+.btn-red:hover:not(:disabled) {
+  background: #a52a21;
+  border-color: #a52a21;
+  color: #fbf8f1;
+}
+
+/* ---------- Tableau ---------- */
+.tw {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.tw th,
+.tw td {
+  border-right: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  padding: 0.42rem 0.55rem;
+  white-space: nowrap;
+}
+.tw th:last-child,
+.tw td:last-child {
+  border-right: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
